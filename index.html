@@ -573,6 +573,78 @@ td .fu-fdr { display: flex; width: 100%; }
 .fu-pcard-opp.fu-fdr-5 { background: var(--fdr-5); color: var(--on-fdr-light); }
 .fu-pcard-opp--none { background: var(--surface-raised); color: var(--ink-subtle); font-family: var(--font-sans); font-weight: 600; }
 @media (max-width: 640px) { .fu-pcard-opp { font-size: 9px; line-height: 13px; padding: 0 3px; } .fu-pcard-opp small { font-size: 8px; } }
+/* ---------- Планер трансферів ---------- */
+.fu-planner { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-4); background: var(--surface); }
+.fu-stepper { display: inline-flex; align-items: center; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); overflow: hidden; }
+.fu-stepper button { width: 26px; height: 24px; color: var(--ink); background: var(--surface-raised); font-weight: 700; }
+.fu-stepper button:hover { background: var(--line); }
+.fu-stepper b { min-width: 24px; text-align: center; font-family: var(--font-mono); color: var(--ink); }
+.fu-plan-gws { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.fu-plan-gw { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 10px; border-radius: var(--radius-md);
+  border: 1px solid var(--line); background: var(--surface-sunken); color: var(--ink); text-align: left; min-width: 0; transition: border-color 120ms ease; }
+button.fu-plan-gw:hover { border-color: var(--line-strong); }
+.fu-plan-gw.is-on { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+.fu-plan-gw.is-bad { border-color: var(--danger); }
+.fu-plan-gw-top { font: 600 11px/14px var(--font-sans); color: var(--ink-muted); letter-spacing: .04em; display: flex; gap: 4px; align-items: center; }
+.fu-plan-gw-top em { font-style: normal; font-size: 10px; padding: 0 4px; border-radius: 4px; background: var(--hot); color: #fff; }
+.fu-plan-gw-xp { font: 700 20px/26px var(--font-mono); }
+.fu-plan-gw-sub { font: 500 11px/14px var(--font-sans); color: var(--ink-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.fu-plan-gw-sub b { color: var(--danger); }
+.fu-plan-gw--sum { background: transparent; border-style: dashed; }
+.fu-plan-gw-sub.is-up { color: var(--status-ok); } .fu-plan-gw-sub.is-down { color: var(--danger); }
+.fu-chipbtn { padding: 3px 10px; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); color: var(--ink-muted); background: transparent; }
+.fu-chipbtn:hover:not(:disabled) { color: var(--ink); border-color: var(--ink-subtle); }
+.fu-chipbtn.is-on { background: var(--brand); color: var(--on-brand, #10151c); border-color: transparent; font-weight: 600; }
+.fu-chipbtn:disabled { opacity: .35; cursor: not-allowed; text-decoration: line-through; }
+.fu-risk { font: 500 12px/18px var(--font-sans); padding: 4px 10px; border-radius: var(--radius-sm); border-left: 3px solid var(--warn);
+  background: color-mix(in srgb, var(--warn) 8%, transparent); color: var(--ink); }
+.fu-risk--bad { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 9%, transparent); }
+.fu-risk--good { border-color: var(--status-ok); background: color-mix(in srgb, var(--status-ok) 8%, transparent); }
+.fu-plan-move { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font: 500 14px/20px var(--font-sans); padding: 6px 10px;
+  border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface-sunken); }
+.fu-plan-move.is-bad { border-color: var(--danger); }
+.fu-plan-move--tip:hover { border-color: var(--brand); }
+.fu-plan-picker { border: 1px solid var(--line-strong); border-radius: var(--radius-md); padding: var(--space-3); background: var(--surface-sunken); }
+.fu-plan-cands { max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.fu-plan-cand { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: var(--radius-sm); color: var(--ink); font-size: 14px; }
+.fu-plan-cand:hover:not(:disabled) { background: var(--surface-raised); }
+.fu-plan-cand:disabled { opacity: .45; cursor: not-allowed; }
+.fu-plan-cand-gws { display: flex; gap: 2px; }
+.fu-plan-cand-gws span { width: 32px; text-align: center; font: 500 11px/16px var(--font-mono); color: var(--ink-muted); background: var(--surface); border-radius: 4px; }
+.fu-plan-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-md); }
+.fu-plan-table { width: 100%; border-collapse: separate; border-spacing: 0; font-family: var(--font-sans); }
+.fu-plan-table th { font: 600 11px/14px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-subtle);
+  padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--line); background: var(--surface); white-space: nowrap; }
+.fu-plan-table th.fu-plan-sticky { text-align: left; }
+.fu-plan-table th.is-on { color: var(--brand); }
+[data-theme="light"] .fu-plan-table th.is-on { color: var(--ink); text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 3px; }
+.fu-plan-table td { padding: 5px 6px; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); vertical-align: middle; }
+.fu-plan-table tr.is-first-bench td { border-top: 2px dashed var(--line-strong); }
+.fu-plan-sticky { position: sticky; left: 0; z-index: 1; background: var(--surface); min-width: 170px; max-width: 210px; }
+.fu-plan-player { display: flex; align-items: center; gap: 8px; text-align: left; color: var(--ink); font-size: 14px; min-width: 0; width: 100%; }
+tr.is-bench .fu-plan-player { opacity: .65; }
+.fu-plan-c { font-style: normal; margin-left: 6px; font: 700 10px/16px var(--font-sans); padding: 0 5px; border-radius: var(--radius-pill); background: var(--brand); color: var(--on-brand, #10151c); }
+.fu-plan-c--v { background: var(--surface-raised); color: var(--ink); border: 1px solid var(--line-strong); }
+.fu-plan-cell { text-align: center; min-width: 74px; }
+.fu-plan-cell.is-on { background: color-mix(in srgb, var(--brand) 6%, transparent); }
+.fu-plan-cell.is-off { color: var(--ink-subtle); font-size: 11px; }
+.fu-plan-cell.is-benchcell .fu-plan-pts { color: var(--ink-subtle); }
+.fu-plan-opps { display: flex; justify-content: center; gap: 2px; flex-wrap: wrap; }
+.fu-plan-pts { display: block; font: 600 12px/16px var(--font-mono); color: var(--ink); margin-top: 2px; }
+.fu-plan-pts em { font-style: normal; color: var(--brand); margin-left: 3px; }
+[data-theme="light"] .fu-plan-pts em { color: var(--hot); }
+.fu-plan-act button { font: 600 12px/16px var(--font-sans); color: var(--ink-muted); padding: 4px 8px; border-radius: var(--radius-sm); border: 1px solid var(--line); white-space: nowrap; }
+.fu-plan-act button:hover, .fu-plan-act button.is-on { color: var(--danger); border-color: var(--danger); }
+@media (max-width: 640px) {
+  .fu-planner { padding: var(--space-3); }
+  .fu-plan-gws { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fu-plan-gw-xp { font-size: 16px; line-height: 20px; }
+  .fu-plan-sticky { min-width: 128px; max-width: 140px; }
+  .fu-plan-player { gap: 5px; font-size: 12px; }
+  .fu-plan-player .fu-photo { display: none; }
+  .fu-plan-cell { min-width: 58px; padding: 4px 3px; }
+  .fu-plan-cand-gws { display: none; }
+}
 .fu-badge { display: inline-block; vertical-align: -0.22em; margin-right: 6px; object-fit: contain; flex-shrink: 0; }
 .fu-badge--r { margin-right: 0; margin-left: 6px; }
 /* світла тема: білі емблеми (Тоттенгем, Фулгем…) зливаються з фоном — даємо тонкий темний контур по формі емблеми */
@@ -603,7 +675,7 @@ const {
 } = React;
 
 // Маркер збірки — видно внизу сайту, зручно перевірити що завантажилась свіжа версія
-const BUILD_VERSION = '2026.11.20c';
+const BUILD_VERSION = '2026.12.02';
 
 // ============================================================
 // ICONS (inline lucide SVGs)
@@ -1377,7 +1449,9 @@ function predictPlayerPoints(player, teamsMap, fixtures, fromGW, gwsAhead = 1, w
     value: 0.0,
     minutes: 1.0
   };
-  const nextFixtures = getNextFixtures(player.team, fixtures, fromGW, gwsAhead);
+  // Вікно — саме тури fromGW … fromGW+gwsAhead-1, а не «наступні N матчів»:
+  // у порожньому турі гравець дає 0, у подвійному — два матчі.
+  const nextFixtures = getNextFixtures(player.team, fixtures, fromGW, 99).filter(f => f.gw < fromGW + gwsAhead);
   if (nextFixtures.length === 0) {
     return {
       total: 0,
@@ -4888,6 +4962,720 @@ function planDoubleTransfers({
   };
   return out;
 }
+
+// ============================================================
+// ПЛАНЕР ТРАНСФЕРІВ НА 5 ТУРІВ (у «Мій склад»)
+// Береш свій склад, на кожен тур плануєш заміни й чипи — сайт рахує
+// xP по турах, банк, безкоштовні трансфери, штрафи й ризики.
+// ============================================================
+const PLAN_GWS = 5;
+const PLAN_CHIPS = {
+  wildcard: 'Wildcard',
+  freehit: 'Free Hit',
+  bboost: 'Bench Boost',
+  '3xc': 'Triple Captain'
+};
+const PLAN_CHIP_SHORT = {
+  wildcard: 'WC',
+  freehit: 'FH',
+  bboost: 'BB',
+  '3xc': 'TC'
+};
+
+// Скільки безкоштовних трансферів буде на найближчий тур — за історією сезону.
+// Правила: +1 щотуру, максимум 5; Wildcard/Free Hit зберігають накопичені.
+function estimateFreeTransfers(history) {
+  const cur = (history?.current || []).filter(h => h.points != null).sort((a, b) => a.event - b.event);
+  if (!cur.length) return 1;
+  const chipAt = {};
+  (history.chips || []).forEach(c => {
+    chipAt[c.event] = c.name;
+  });
+  let ft = null;
+  for (const h of cur) {
+    if (ft === null) {
+      ft = 1;
+      continue;
+    } // перший тур команди — трансфери безлімітні
+    const chip = chipAt[h.event];
+    const left = chip === 'wildcard' || chip === 'freehit' ? ft : Math.max(0, ft - (h.event_transfers || 0));
+    ft = Math.min(5, left + 1);
+  }
+  return ft;
+}
+const gwHalf = gw => gw <= 19 ? 1 : 2;
+
+// Прогін плану тур за туром. Чиста функція — нічого не міняє.
+function simulatePlan({
+  baseSquad,
+  bank0,
+  ft0,
+  gws,
+  transfers,
+  chips,
+  playersMap,
+  ptsOf,
+  capOf
+}) {
+  let squad = baseSquad.slice(),
+    bank = bank0,
+    ft = ft0,
+    preFH = null;
+  const states = [];
+  for (const gw of gws) {
+    if (preFH) {
+      squad = preFH.squad;
+      bank = preFH.bank;
+      preFH = null;
+    } // Free Hit діє один тур
+    const chip = chips[gw] || null;
+    if (chip === 'freehit') preFH = {
+      squad: squad.slice(),
+      bank
+    };
+    const bankStart = bank;
+    const applied = [];
+    for (const t of transfers[gw] || []) {
+      const i = squad.findIndex(p => p.id === t.out);
+      const inn = playersMap[t.in];
+      let why = null;
+      if (i < 0) why = 'цього гравця вже немає в складі';else if (!inn) why = 'гравця немає в базі';else if (squad.some(p => p.id === inn.id)) why = 'вже є в складі';else if (inn.element_type !== squad[i].element_type) why = 'інша позиція';
+      if (why) {
+        applied.push({
+          ...t,
+          ok: false,
+          why,
+          outP: playersMap[t.out],
+          inP: inn
+        });
+        continue;
+      }
+      const outP = squad[i];
+      squad[i] = inn;
+      bank += outP.now_cost - inn.now_cost;
+      applied.push({
+        ...t,
+        ok: true,
+        outP,
+        inP: inn
+      });
+    }
+    const problems = [];
+    const clubs = {};
+    squad.forEach(p => {
+      clubs[p.team] = (clubs[p.team] || 0) + 1;
+    });
+    Object.entries(clubs).forEach(([team, n]) => {
+      if (n > 3) problems.push({
+        team: +team,
+        text: `більше 3 гравців з одного клубу (${n})`
+      });
+    });
+    if (bank < 0) problems.push({
+      text: `не вистачає £${(-bank / 10).toFixed(1)}m`
+    });
+    const used = applied.filter(a => a.ok).length;
+    const unlimited = chip === 'wildcard' || chip === 'freehit';
+    const hits = unlimited ? 0 : Math.max(0, used - ft);
+    const ftNext = unlimited ? ft : Math.min(5, Math.max(0, ft - used) + 1);
+    const rows = squad.map(p => ({
+      ...p,
+      predScore: ptsOf(p, gw)
+    }));
+    const res = pickBestXI(rows);
+    let captain = null,
+      vice = null;
+    if (res) {
+      const ranked = [...res.xi].sort((a, b) => capOf(b, gw) - capOf(a, gw) || b.predScore - a.predScore);
+      captain = ranked[0];
+      vice = ranked[1];
+    }
+    const xiPts = res ? res.xiScore : 0;
+    const benchPts = res ? res.bench.reduce((s, p) => s + p.predScore, 0) : 0;
+    const capPts = captain ? captain.predScore * (chip === '3xc' ? 2 : 1) : 0;
+    const total = xiPts + capPts + (chip === 'bboost' ? benchPts : 0) - hits * 4;
+    states.push({
+      gw,
+      chip,
+      squad: squad.slice(),
+      bankStart,
+      bank,
+      ft,
+      used,
+      hits,
+      unlimited,
+      applied,
+      problems,
+      xiIds: new Set(res ? res.xi.map(p => p.id) : []),
+      formation: res ? res.formation : null,
+      captainId: captain?.id,
+      viceId: vice?.id,
+      xiPts,
+      benchPts,
+      total
+    });
+    ft = ftNext;
+  }
+  return states;
+}
+function TransferPlanner({
+  entryId,
+  squad15,
+  bank0,
+  history,
+  players,
+  playersMap,
+  teamsMap,
+  fixtures,
+  currentGW,
+  weights,
+  onPlayerClick
+}) {
+  const gws = useMemo(() => {
+    const a = [];
+    for (let g = currentGW; g < currentGW + PLAN_GWS && g <= 38; g++) a.push(g);
+    return a;
+  }, [currentGW]);
+  const storeKey = `fpl-plan-${entryId}`;
+  const emptyPlan = {
+    v: 1,
+    transfers: {},
+    chips: {},
+    ft: null
+  };
+  const [plan, setPlan] = useState(() => {
+    try {
+      const s = JSON.parse(localStorage.getItem(storeKey) || 'null');
+      if (s && s.v === 1) {
+        // тури, що вже минули, з плану прибираємо
+        const keep = o => Object.fromEntries(Object.entries(o || {}).filter(([g]) => +g >= currentGW));
+        return {
+          ...emptyPlan,
+          ...s,
+          transfers: keep(s.transfers),
+          chips: keep(s.chips)
+        };
+      }
+    } catch {}
+    return emptyPlan;
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(storeKey, JSON.stringify(plan));
+    } catch {}
+  }, [plan, storeKey]);
+  const [selGW, setSelGW] = useState(gws[0]);
+  const [selling, setSelling] = useState(null);
+  const [query, setQuery] = useState('');
+  const [showTips, setShowTips] = useState(false);
+  useEffect(() => {
+    setSelling(null);
+    setQuery('');
+    setShowTips(false);
+  }, [selGW]);
+  const autoFT = useMemo(() => estimateFreeTransfers(history), [history]);
+  const ft0 = plan.ft ?? autoFT;
+
+  // Кеш прогнозів: гравець × тур
+  const cache = useMemo(() => ({
+    pred: new Map(),
+    cap: new Map()
+  }), [players, fixtures, weights, teamsMap]);
+  const predOf = (p, gw) => {
+    const k = p.id + ':' + gw;
+    let v = cache.pred.get(k);
+    if (!v) {
+      v = predictPlayerPoints(p, teamsMap, fixtures, gw, 1, weights);
+      cache.pred.set(k, v);
+    }
+    return v;
+  };
+  const ptsOf = (p, gw) => predOf(p, gw).total || 0;
+  const capOf = (p, gw) => {
+    const k = p.id + ':' + gw;
+    let v = cache.cap.get(k);
+    if (v == null) {
+      v = captainScore(p, teamsMap, fixtures, gw, weights).score || 0;
+      cache.cap.set(k, v);
+    }
+    return v;
+  };
+  const states = useMemo(() => simulatePlan({
+    baseSquad: squad15,
+    bank0,
+    ft0,
+    gws,
+    transfers: plan.transfers,
+    chips: plan.chips,
+    playersMap,
+    ptsOf,
+    capOf
+  }), [squad15, bank0, ft0, gws, plan, playersMap, cache]); // eslint-disable-line
+  const baseline = useMemo(() => simulatePlan({
+    baseSquad: squad15,
+    bank0,
+    ft0,
+    gws,
+    transfers: {},
+    chips: {},
+    playersMap,
+    ptsOf,
+    capOf
+  }), [squad15, bank0, ft0, gws, playersMap, cache]); // eslint-disable-line
+  const sumPlan = states.reduce((s, x) => s + x.total, 0);
+  const sumBase = baseline.reduce((s, x) => s + x.total, 0);
+  const si = Math.max(0, gws.indexOf(selGW));
+  const st = states[si];
+  if (!st) return null;
+  const restGWs = gws.slice(si);
+  const setTransfers = (gw, list) => setPlan(p => ({
+    ...p,
+    transfers: {
+      ...p.transfers,
+      [gw]: list
+    }
+  }));
+  const addTransfer = (outId, inId) => {
+    setTransfers(selGW, [...(plan.transfers[selGW] || []), {
+      out: outId,
+      in: inId
+    }]);
+    setSelling(null);
+    setQuery('');
+    setShowTips(false);
+  };
+  const removeTransfer = idx => setTransfers(selGW, (plan.transfers[selGW] || []).filter((_, i) => i !== idx));
+  const setChip = (gw, chip) => setPlan(p => {
+    const chips = {
+      ...p.chips
+    };
+    if (chip) chips[gw] = chip;else delete chips[gw];
+    return {
+      ...p,
+      chips
+    };
+  });
+  const chipUsable = (chip, gw) => {
+    const used = (history?.chips || []).some(c => c.name === chip && gwHalf(c.event) === gwHalf(gw));
+    const planned = Object.entries(plan.chips).some(([g, c]) => c === chip && +g !== gw && gwHalf(+g) === gwHalf(gw));
+    return !used && !planned;
+  };
+
+  // Сума xP гравця від обраного туру до кінця горизонту
+  const restSum = p => restGWs.reduce((s, g) => s + ptsOf(p, g), 0);
+  const squadNow = st.squad;
+  const inSquad = new Set(squadNow.map(p => p.id));
+  const clubCount = {};
+  squadNow.forEach(p => {
+    clubCount[p.team] = (clubCount[p.team] || 0) + 1;
+  });
+  const canBuy = (out, c) => {
+    if (st.bank + out.now_cost < c.now_cost) return `не вистачає £${((c.now_cost - st.bank - out.now_cost) / 10).toFixed(1)}m`;
+    if (c.team !== out.team && (clubCount[c.team] || 0) >= 3) return 'вже 3 з цього клубу';
+    return null;
+  };
+
+  // Кандидати на купівлю замість гравця, якого продаєш
+  const sellP = selling ? squadNow.find(p => p.id === selling) : null;
+  let cands = [];
+  if (sellP) {
+    const q = query.trim().toLowerCase();
+    const outSum = restSum(sellP);
+    cands = players.filter(c => c.element_type === sellP.element_type && !inSquad.has(c.id) && c.status !== 'u').filter(c => q ? (c.web_name + ' ' + (c.first_name || '') + ' ' + (c.second_name || '') + ' ' + (teamsMap[c.team]?.name || '')).toLowerCase().includes(q) : c.minutes > 0 || c.total_points > 0).map(c => ({
+      c,
+      sum: restSum(c),
+      block: canBuy(sellP, c)
+    })).map(x => ({
+      ...x,
+      diff: x.sum - outSum
+    })).sort((a, b) => !!a.block - !!b.block || b.sum - a.sum).slice(0, 25);
+  }
+
+  // Підказка: найкращі одинарні заміни на обраний тур
+  let tips = [];
+  if (showTips) {
+    const byPos = {
+      1: [],
+      2: [],
+      3: [],
+      4: []
+    };
+    players.filter(c => !inSquad.has(c.id) && c.status === 'a' && c.minutes > 0).forEach(c => byPos[c.element_type].push(c));
+    const all = [];
+    for (const out of squadNow) {
+      const outSum = restSum(out);
+      let best = null;
+      for (const c of byPos[out.element_type]) {
+        if (canBuy(out, c)) continue;
+        const gain = restSum(c) - outSum;
+        if (!best || gain > best.gain) best = {
+          out,
+          c,
+          gain
+        };
+      }
+      if (best && best.gain > 0.5) all.push(best);
+    }
+    const usedIn = new Set();
+    tips = all.sort((a, b) => b.gain - a.gain).filter(t => !usedIn.has(t.c.id) && usedIn.add(t.c.id)).slice(0, 4);
+  }
+
+  // Ризики туру
+  const risks = [];
+  const xiPlayers = squadNow.filter(p => st.xiIds.has(p.id));
+  const blanks = squadNow.filter(p => teamOpponents(p.team, selGW, fixtures, teamsMap).length === 0);
+  if (blanks.length) risks.push({
+    lvl: blanks.length >= 3 ? 'bad' : 'warn',
+    text: `${blanks.length} ${blanks.length === 1 ? 'гравець не грає' : 'гравців не грають'} у турі: ${blanks.map(p => p.web_name).join(', ')}`
+  });
+  const doubles = squadNow.filter(p => teamOpponents(p.team, selGW, fixtures, teamsMap).length >= 2);
+  if (doubles.length) risks.push({
+    lvl: 'good',
+    text: `подвійний тур у ${doubles.length}: ${doubles.map(p => p.web_name).join(', ')}`
+  });
+  const hurt = xiPlayers.filter(p => ['i', 's', 'u', 'n'].includes(p.status) || p.status === 'd' && (p.chance_of_playing_next_round ?? 50) <= 50);
+  if (hurt.length) risks.push({
+    lvl: 'bad',
+    text: `травма/дискваліфікація в старті: ${hurt.map(p => p.web_name).join(', ')}`
+  });
+  const doubt = xiPlayers.filter(p => p.status === 'd' && (p.chance_of_playing_next_round ?? 50) > 50);
+  if (doubt.length) risks.push({
+    lvl: 'warn',
+    text: `під сумнівом: ${doubt.map(p => `${p.web_name} (${p.chance_of_playing_next_round}%)`).join(', ')}`
+  });
+  const rot = xiPlayers.filter(p => !hurt.includes(p) && p.status === 'a' && (predOf(p, selGW).startProb ?? 1) < 0.6 && teamOpponents(p.team, selGW, fixtures, teamsMap).length > 0);
+  if (rot.length) risks.push({
+    lvl: 'warn',
+    text: `ризик ротації: ${rot.map(p => `${p.web_name} (${Math.round((predOf(p, selGW).startProb || 0) * 100)}% старт)`).join(', ')}`
+  });
+  const hard = xiPlayers.filter(p => teamOpponents(p.team, selGW, fixtures, teamsMap).some(o => o.fdr >= 4));
+  if (hard.length >= 4) risks.push({
+    lvl: 'warn',
+    text: `у ${hard.length} гравців старту важкий суперник`
+  });
+  if (st.hits) risks.push({
+    lvl: 'bad',
+    text: `платні трансфери: −${st.hits * 4} очк.`
+  });
+  st.problems.forEach(p => risks.push({
+    lvl: 'bad',
+    text: p.text
+  }));
+  st.applied.filter(a => !a.ok).forEach(a => risks.push({
+    lvl: 'bad',
+    text: `трансфер ${a.outP?.web_name || '?'} → ${a.inP?.web_name || '?'} не діє: ${a.why}`
+  }));
+  const fmtM = v => `£${(v / 10).toFixed(1)}m`;
+  const sorted = [...squadNow].sort((a, b) => st.xiIds.has(b.id) - st.xiIds.has(a.id) || a.element_type - b.element_type || ptsOf(b, selGW) - ptsOf(a, selGW));
+  const ftLabel = st.unlimited ? '∞' : st.ft;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "fu-planner"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-start justify-between gap-3 flex-wrap mb-1"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-sm uppercase tracking-wider text-stone-400 flex items-center gap-2",
+    style: {
+      fontFamily: 'var(--font-sans)'
+    }
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: "calendar",
+    size: 14
+  }), " \u041F\u043B\u0430\u043D\u0435\u0440 \u043D\u0430 ", gws.length, " ", gws.length < 5 ? 'тури' : 'турів'), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2 flex-wrap text-[12px] text-stone-500"
+  }, /*#__PURE__*/React.createElement("span", null, "\u0411\u0435\u0437\u043A\u043E\u0448\u0442\u043E\u0432\u043D\u0438\u0445 \u0442\u0440\u0430\u043D\u0441\u0444\u0435\u0440\u0456\u0432 \u043D\u0430 GW", gws[0], ":"), /*#__PURE__*/React.createElement("span", {
+    className: "fu-stepper"
+  }, /*#__PURE__*/React.createElement("button", {
+    onClick: () => setPlan(p => ({
+      ...p,
+      ft: Math.max(0, ft0 - 1)
+    })),
+    "aria-label": "\u043C\u0435\u043D\u0448\u0435"
+  }, "\u2212"), /*#__PURE__*/React.createElement("b", null, ft0), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setPlan(p => ({
+      ...p,
+      ft: Math.min(5, ft0 + 1)
+    })),
+    "aria-label": "\u0431\u0456\u043B\u044C\u0448\u0435"
+  }, "+")), plan.ft != null && plan.ft !== autoFT && /*#__PURE__*/React.createElement("button", {
+    className: "underline decoration-stone-700 hover:text-stone-300",
+    onClick: () => setPlan(p => ({
+      ...p,
+      ft: null
+    }))
+  }, "\u0430\u0432\u0442\u043E (", autoFT, ")"), /*#__PURE__*/React.createElement("button", {
+    className: "fu-btn fu-btn-ghost",
+    style: {
+      padding: '4px 10px'
+    },
+    onClick: () => {
+      if (confirmReset()) setPlan(emptyPlan);
+    }
+  }, "\u0421\u043A\u0438\u043D\u0443\u0442\u0438 \u043F\u043B\u0430\u043D"))), /*#__PURE__*/React.createElement("div", {
+    className: "text-[12px] text-stone-500 mb-3",
+    style: {
+      fontFamily: 'var(--font-sans)'
+    }
+  }, "\u041F\u043B\u0430\u043D\u0443\u0439 \u0437\u0430\u043C\u0456\u043D\u0438 \u0439 \u0447\u0438\u043F\u0438 \u043D\u0430\u043F\u0435\u0440\u0435\u0434: \u043D\u0430 \u043A\u043E\u0436\u0435\u043D \u0442\u0443\u0440 \u0441\u0430\u0439\u0442 \u043F\u0435\u0440\u0435\u0431\u0443\u0434\u043E\u0432\u0443\u0454 \u0441\u043A\u043B\u0430\u0434, \u0440\u0430\u0445\u0443\u0454 \u0431\u0430\u043D\u043A, \u0431\u0435\u0437\u043A\u043E\u0448\u0442\u043E\u0432\u043D\u0456 \u0442\u0440\u0430\u043D\u0441\u0444\u0435\u0440\u0438, \u0448\u0442\u0440\u0430\u0444\u0438 \u0439 \u043E\u0447\u0456\u043A\u0443\u0432\u0430\u043D\u0456 \u043E\u0447\u043A\u0438 (\u0441\u0442\u0430\u0440\u0442 + \u043A\u0430\u043F\u0456\u0442\u0430\u043D). \u041F\u043B\u0430\u043D \u0437\u0431\u0435\u0440\u0456\u0433\u0430\u0454\u0442\u044C\u0441\u044F \u0432 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0456."), /*#__PURE__*/React.createElement("div", {
+    className: "fu-plan-gws"
+  }, states.map((s, i) => {
+    const bad = s.problems.length || s.applied.some(a => !a.ok);
+    return /*#__PURE__*/React.createElement("button", {
+      key: s.gw,
+      onClick: () => setSelGW(s.gw),
+      className: `fu-plan-gw${s.gw === selGW ? ' is-on' : ''}${bad ? ' is-bad' : ''}`
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "fu-plan-gw-top"
+    }, "GW", s.gw, s.chip && /*#__PURE__*/React.createElement("em", null, PLAN_CHIP_SHORT[s.chip])), /*#__PURE__*/React.createElement("span", {
+      className: "fu-plan-gw-xp"
+    }, s.total.toFixed(1)), /*#__PURE__*/React.createElement("span", {
+      className: "fu-plan-gw-sub"
+    }, s.used ? `${s.used} тр.` : 'без змін', s.hits ? /*#__PURE__*/React.createElement("b", null, " \u2212", s.hits * 4) : ''));
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "fu-plan-gw fu-plan-gw--sum"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "fu-plan-gw-top"
+  }, "\u0420\u0430\u0437\u043E\u043C"), /*#__PURE__*/React.createElement("span", {
+    className: "fu-plan-gw-xp"
+  }, sumPlan.toFixed(1)), /*#__PURE__*/React.createElement("span", {
+    className: `fu-plan-gw-sub ${sumPlan - sumBase >= 0.05 ? 'is-up' : sumPlan - sumBase <= -0.05 ? 'is-down' : ''}`
+  }, Math.abs(sumPlan - sumBase) < 0.05 ? 'як без змін' : `${sumPlan - sumBase > 0 ? '+' : ''}${(sumPlan - sumBase).toFixed(1)} до «без змін»`))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-2 md:grid-cols-4 gap-2 mt-3"
+  }, /*#__PURE__*/React.createElement(Stat, {
+    label: `xP GW${st.gw}`,
+    value: st.total.toFixed(1),
+    accent: true
+  }), /*#__PURE__*/React.createElement(Stat, {
+    label: "\u0422\u0440\u0430\u043D\u0441\u0444\u0435\u0440\u0438",
+    value: `${st.used} / ${ftLabel}`
+  }), /*#__PURE__*/React.createElement(Stat, {
+    label: "\u0428\u0442\u0440\u0430\u0444",
+    value: st.hits ? `−${st.hits * 4}` : '0'
+  }), /*#__PURE__*/React.createElement(Stat, {
+    label: "\u0411\u0430\u043D\u043A \u043F\u0456\u0441\u043B\u044F",
+    value: fmtM(st.bank)
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-1.5 flex-wrap mt-3 text-[12px]"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-stone-500 mr-1"
+  }, "\u0427\u0438\u043F \u0443 GW", st.gw, ":"), /*#__PURE__*/React.createElement("button", {
+    className: `fu-chipbtn${!st.chip ? ' is-on' : ''}`,
+    onClick: () => setChip(st.gw, null)
+  }, "\u0431\u0435\u0437 \u0447\u0438\u043F\u0430"), Object.entries(PLAN_CHIPS).map(([k, label]) => {
+    const ok = chipUsable(k, st.gw);
+    return /*#__PURE__*/React.createElement("button", {
+      key: k,
+      disabled: !ok && st.chip !== k,
+      title: ok ? '' : 'вже зіграний або запланований у цій половині сезону',
+      className: `fu-chipbtn${st.chip === k ? ' is-on' : ''}`,
+      onClick: () => setChip(st.gw, k)
+    }, label);
+  })), risks.length > 0 && /*#__PURE__*/React.createElement("div", {
+    className: "mt-3 space-y-1"
+  }, risks.map((r, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    className: `fu-risk fu-risk--${r.lvl}`
+  }, r.text))), st.applied.length > 0 && /*#__PURE__*/React.createElement("div", {
+    className: "mt-3 space-y-1.5"
+  }, st.applied.map((a, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    className: `fu-plan-move${a.ok ? '' : ' is-bad'}`
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-stone-400 line-through decoration-stone-600"
+  }, a.outP?.web_name || '?'), /*#__PURE__*/React.createElement("span", {
+    className: "text-stone-600"
+  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
+    className: "font-semibold"
+  }, a.inP?.web_name || '?'), a.ok && /*#__PURE__*/React.createElement("span", {
+    className: "font-mono text-[12px] text-stone-500"
+  }, a.outP.now_cost >= a.inP.now_cost ? '+' : '−', fmtM(Math.abs(a.outP.now_cost - a.inP.now_cost))), /*#__PURE__*/React.createElement("button", {
+    className: "ml-auto text-stone-500 hover:text-red-400",
+    onClick: () => removeTransfer(i),
+    "aria-label": "\u0441\u043A\u0430\u0441\u0443\u0432\u0430\u0442\u0438"
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: "x",
+    size: 14
+  }))))), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2 mt-3 flex-wrap"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "fu-btn fu-btn-ghost",
+    style: {
+      padding: '6px 12px'
+    },
+    onClick: () => {
+      setShowTips(v => !v);
+      setSelling(null);
+    }
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: "sparkles",
+    size: 14
+  }), " ", showTips ? 'Сховати підказки' : 'Підказати трансфер'), /*#__PURE__*/React.createElement("span", {
+    className: "text-[12px] text-stone-500"
+  }, "\u0430\u0431\u043E \u043D\u0430\u0442\u0438\u0441\u043D\u0438 \xAB\u043F\u0440\u043E\u0434\u0430\u0442\u0438\xBB \u0431\u0456\u043B\u044F \u0433\u0440\u0430\u0432\u0446\u044F \u0432 \u0442\u0430\u0431\u043B\u0438\u0446\u0456")), showTips && /*#__PURE__*/React.createElement("div", {
+    className: "mt-2 space-y-1.5"
+  }, tips.length === 0 && /*#__PURE__*/React.createElement("div", {
+    className: "text-[12px] text-stone-500"
+  }, "\u041F\u043E\u043C\u0456\u0442\u043D\u043E \u043A\u0440\u0430\u0449\u0438\u0445 \u0437\u0430\u043C\u0456\u043D \u0443 \u043C\u0435\u0436\u0430\u0445 \u0431\u0430\u043D\u043A\u0443 \u043D\u0435 \u0437\u043D\u0430\u0439\u0448\u043B\u043E\u0441\u044C."), tips.map(t => /*#__PURE__*/React.createElement("button", {
+    key: t.out.id,
+    onClick: () => addTransfer(t.out.id, t.c.id),
+    className: "fu-plan-move fu-plan-move--tip w-full text-left"
+  }, /*#__PURE__*/React.createElement(PlayerPhoto, {
+    player: t.out,
+    size: 24
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "text-stone-400"
+  }, t.out.web_name), /*#__PURE__*/React.createElement("span", {
+    className: "text-stone-600"
+  }, "\u2192"), /*#__PURE__*/React.createElement(PlayerPhoto, {
+    player: t.c,
+    size: 24
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "font-semibold"
+  }, t.c.web_name), /*#__PURE__*/React.createElement("span", {
+    className: "font-mono text-[12px] text-stone-500"
+  }, fmtM(t.c.now_cost)), /*#__PURE__*/React.createElement("span", {
+    className: "ml-auto font-mono text-[12px] text-lime-400"
+  }, "+", t.gain.toFixed(1), " xP"), st.used >= st.ft && !st.unlimited && /*#__PURE__*/React.createElement("span", {
+    className: "font-mono text-[12px] text-red-400"
+  }, "\u22124")))), sellP && /*#__PURE__*/React.createElement("div", {
+    className: "fu-plan-picker mt-3"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2 flex-wrap mb-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-sm"
+  }, "\u041F\u0440\u043E\u0434\u0430\u0454\u0448 ", /*#__PURE__*/React.createElement("b", null, sellP.web_name), " (", fmtM(sellP.now_cost), ") \xB7 \u043D\u0430 \u043F\u043E\u043A\u0443\u043F\u043A\u0443 \u0454 ", /*#__PURE__*/React.createElement("b", {
+    className: "font-mono"
+  }, fmtM(st.bank + sellP.now_cost))), /*#__PURE__*/React.createElement("button", {
+    className: "ml-auto text-stone-500 hover:text-stone-300",
+    onClick: () => setSelling(null),
+    "aria-label": "\u0437\u0430\u043A\u0440\u0438\u0442\u0438"
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: "x",
+    size: 16
+  }))), /*#__PURE__*/React.createElement("input", {
+    value: query,
+    onChange: e => setQuery(e.target.value),
+    placeholder: "\u043F\u043E\u0448\u0443\u043A: \u043F\u0440\u0456\u0437\u0432\u0438\u0449\u0435 \u0430\u0431\u043E \u043A\u043B\u0443\u0431",
+    className: "w-full bg-stone-950 border border-stone-800 rounded-lg px-3 py-2 text-sm mb-2 focus:outline-none focus:border-lime-500/50"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "text-[11px] text-stone-500 mb-1"
+  }, "xP \u0437\u0430 GW", restGWs[0], "\u2013", restGWs[restGWs.length - 1], " \xB7 \u0440\u0456\u0437\u043D\u0438\u0446\u044F \u0437 ", sellP.web_name), /*#__PURE__*/React.createElement("div", {
+    className: "fu-plan-cands"
+  }, cands.map(({
+    c,
+    sum,
+    diff,
+    block
+  }) => /*#__PURE__*/React.createElement("button", {
+    key: c.id,
+    disabled: !!block,
+    onClick: () => addTransfer(sellP.id, c.id),
+    className: "fu-plan-cand",
+    title: block || ''
+  }, /*#__PURE__*/React.createElement(PlayerPhoto, {
+    player: c,
+    size: 28
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "min-w-0 flex-1 text-left"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "block font-medium truncate"
+  }, c.web_name), /*#__PURE__*/React.createElement("span", {
+    className: "block text-[11px] text-stone-500 truncate"
+  }, /*#__PURE__*/React.createElement(TeamBadge, {
+    team: teamsMap[c.team],
+    size: 12
+  }), teamsMap[c.team]?.short_name, " \xB7 ", fmtM(c.now_cost), block ? ` · ${block}` : '')), /*#__PURE__*/React.createElement("span", {
+    className: "fu-plan-cand-gws"
+  }, restGWs.map(g => /*#__PURE__*/React.createElement("span", {
+    key: g
+  }, ptsOf(c, g).toFixed(1)))), /*#__PURE__*/React.createElement("span", {
+    className: "font-mono text-sm w-12 text-right"
+  }, sum.toFixed(1)), /*#__PURE__*/React.createElement("span", {
+    className: `font-mono text-[12px] w-12 text-right ${diff >= 0 ? 'text-lime-400' : 'text-red-400'}`
+  }, diff >= 0 ? '+' : '', diff.toFixed(1)))))), /*#__PURE__*/React.createElement("div", {
+    className: "fu-plan-table-wrap mt-3"
+  }, /*#__PURE__*/React.createElement("table", {
+    className: "fu-plan-table"
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    className: "fu-plan-sticky"
+  }, "\u0421\u043A\u043B\u0430\u0434 \u043D\u0430 GW", st.gw, " ", /*#__PURE__*/React.createElement("span", {
+    className: "text-stone-600 normal-case font-normal"
+  }, st.formation ? st.formation.slice(1).join('-') : '')), gws.map(g => /*#__PURE__*/React.createElement("th", {
+    key: g,
+    className: g === selGW ? 'is-on' : ''
+  }, "GW", g)), /*#__PURE__*/React.createElement("th", null))), /*#__PURE__*/React.createElement("tbody", null, sorted.map((p, ri) => {
+    const isXI = st.xiIds.has(p.id);
+    const firstBench = !isXI && ri > 0 && st.xiIds.has(sorted[ri - 1].id);
+    return /*#__PURE__*/React.createElement("tr", {
+      key: p.id,
+      className: `${isXI ? '' : 'is-bench'}${firstBench ? ' is-first-bench' : ''}`
+    }, /*#__PURE__*/React.createElement("td", {
+      className: "fu-plan-sticky"
+    }, /*#__PURE__*/React.createElement("button", {
+      className: "fu-plan-player",
+      onClick: () => onPlayerClick(p)
+    }, /*#__PURE__*/React.createElement(StatusDot, {
+      player: p
+    }), /*#__PURE__*/React.createElement(PlayerPhoto, {
+      player: p,
+      size: 26
+    }), /*#__PURE__*/React.createElement("span", {
+      className: "min-w-0"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "block truncate font-medium"
+    }, p.web_name, st.captainId === p.id && /*#__PURE__*/React.createElement("em", {
+      className: "fu-plan-c"
+    }, "C"), st.viceId === p.id && /*#__PURE__*/React.createElement("em", {
+      className: "fu-plan-c fu-plan-c--v"
+    }, "V")), /*#__PURE__*/React.createElement("span", {
+      className: "block text-[11px] text-stone-500 truncate"
+    }, POSITIONS_UA[p.element_type], " \xB7 ", teamsMap[p.team]?.short_name, " \xB7 ", fmtM(p.now_cost))))), gws.map((g, gi) => {
+      const s = states[gi];
+      const owned = s.squad.some(x => x.id === p.id);
+      if (!owned) {
+        return /*#__PURE__*/React.createElement("td", {
+          key: g,
+          className: `fu-plan-cell is-off${g === selGW ? ' is-on' : ''}`
+        }, gi > si ? 'продано' : '—');
+      }
+      const opps = teamOpponents(p.team, g, fixtures, teamsMap);
+      const pts = ptsOf(p, g);
+      return /*#__PURE__*/React.createElement("td", {
+        key: g,
+        className: `fu-plan-cell${g === selGW ? ' is-on' : ''}${s.xiIds.has(p.id) ? '' : ' is-benchcell'}`
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "fu-plan-opps"
+      }, opps.length === 0 ? /*#__PURE__*/React.createElement("span", {
+        className: "fu-pcard-opp fu-pcard-opp--none"
+      }, "\u2014") : opps.map((o, i) => /*#__PURE__*/React.createElement("span", {
+        key: i,
+        className: `fu-pcard-opp fu-fdr-${o.fdr >= 1 && o.fdr <= 5 ? o.fdr : 3}`
+      }, o.short, /*#__PURE__*/React.createElement("small", null, o.isHome ? 'д' : 'в')))), /*#__PURE__*/React.createElement("span", {
+        className: "fu-plan-pts"
+      }, pts.toFixed(1), s.captainId === p.id ? /*#__PURE__*/React.createElement("em", null, "C") : null));
+    }), /*#__PURE__*/React.createElement("td", {
+      className: "fu-plan-act"
+    }, /*#__PURE__*/React.createElement("button", {
+      className: selling === p.id ? 'is-on' : '',
+      onClick: () => {
+        setSelling(selling === p.id ? null : p.id);
+        setQuery('');
+        setShowTips(false);
+      }
+    }, "\u043F\u0440\u043E\u0434\u0430\u0442\u0438")));
+  })))), /*#__PURE__*/React.createElement("div", {
+    className: "text-[11px] text-stone-600 mt-2",
+    style: {
+      fontFamily: 'var(--font-sans)'
+    }
+  }, "\u0421\u0442\u0430\u0440\u0442, \u043A\u0430\u043F\u0456\u0442\u0430\u043D \u0456 \u043B\u0430\u0432\u0430 \u043D\u0430 \u043A\u043E\u0436\u0435\u043D \u0442\u0443\u0440 \u043F\u0456\u0434\u0431\u0438\u0440\u0430\u044E\u0442\u044C\u0441\u044F \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u043D\u043E \u0437\u0430 xP. \u0426\u0456\u043D\u0438 \u2014 \u043F\u043E\u0442\u043E\u0447\u043D\u0456: \u0437\u043C\u0456\u043D\u0438 \u0446\u0456\u043D \u0456 \u0446\u0456\u043D\u0443 \u043F\u0440\u043E\u0434\u0430\u0436\u0443 (\u043F\u043E\u043B\u043E\u0432\u0438\u043D\u0430 \u043F\u0440\u0438\u0440\u043E\u0441\u0442\u0443) \u0441\u0430\u0439\u0442 \u043D\u0435 \u0437\u043D\u0430\u0454 \u2014 \u0437\u0432\u0456\u0440 \u0431\u0430\u043D\u043A \u0443 \u0433\u0440\u0456. \u0421\u043A\u043B\u0430\u0434 \u2014 \u0437 \u043E\u0441\u0442\u0430\u043D\u043D\u044C\u043E\u0433\u043E \u0437\u0456\u0433\u0440\u0430\u043D\u043E\u0433\u043E \u0442\u0443\u0440\u0443; \u044F\u043A\u0449\u043E \u0432\u0436\u0435 \u0440\u043E\u0431\u0438\u0432 \u0442\u0440\u0430\u043D\u0441\u0444\u0435\u0440\u0438 \u043D\u0430 \u0446\u0435\u0439 \u0442\u0443\u0440, \u0432\u043D\u0435\u0441\u0438 \u0457\u0445 \u0443 \u043F\u043B\u0430\u043D."));
+}
+function confirmReset() {
+  try {
+    return window.confirm('Скинути весь план?');
+  } catch {
+    return true;
+  }
+}
 function MyTeamView({
   players,
   teams,
@@ -5763,7 +6551,23 @@ function MyTeamView({
     style: {
       fontFamily: 'var(--font-sans)'
     }
-  }, "xP \u2014 \u043E\u0447\u0456\u043A\u0443\u0432\u0430\u043D\u0456 \u043E\u0447\u043A\u0438 \u0437\u0430 \u043C\u043E\u0434\u0435\u043B\u043B\u044E (\u0437\u0430\u043C\u0456\u043D\u0438 \u2014 \u0432 \u043C\u0435\u0436\u0430\u0445 \u0442\u0432\u043E\u0433\u043E \u0431\u0430\u043D\u043A\u0443 \xA3", ((entry.last_deadline_bank ?? 0) / 10).toFixed(1), "m \u0456 \u043B\u0456\u043C\u0456\u0442\u0443 3 \u0437 \u043A\u043B\u0443\u0431\u0443). \u0426\u0435 \u043E\u0440\u0456\u0454\u043D\u0442\u0438\u0440, \u043D\u0435 \u0456\u0441\u0442\u0438\u043D\u0430 \u2014 \u0444\u0456\u043D\u0430\u043B\u044C\u043D\u0435 \u0440\u0456\u0448\u0435\u043D\u043D\u044F \u0437\u0430 \u0442\u043E\u0431\u043E\u044E \uD83D\uDE09")), past.length > 0 && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+  }, "xP \u2014 \u043E\u0447\u0456\u043A\u0443\u0432\u0430\u043D\u0456 \u043E\u0447\u043A\u0438 \u0437\u0430 \u043C\u043E\u0434\u0435\u043B\u043B\u044E (\u0437\u0430\u043C\u0456\u043D\u0438 \u2014 \u0432 \u043C\u0435\u0436\u0430\u0445 \u0442\u0432\u043E\u0433\u043E \u0431\u0430\u043D\u043A\u0443 \xA3", ((entry.last_deadline_bank ?? 0) / 10).toFixed(1), "m \u0456 \u043B\u0456\u043C\u0456\u0442\u0443 3 \u0437 \u043A\u043B\u0443\u0431\u0443). \u0426\u0435 \u043E\u0440\u0456\u0454\u043D\u0442\u0438\u0440, \u043D\u0435 \u0456\u0441\u0442\u0438\u043D\u0430 \u2014 \u0444\u0456\u043D\u0430\u043B\u044C\u043D\u0435 \u0440\u0456\u0448\u0435\u043D\u043D\u044F \u0437\u0430 \u0442\u043E\u0431\u043E\u044E \uD83D\uDE09")), (() => {
+    const planSquad = (picks?.picks || []).map(pk => playersMap[pk.element]).filter(Boolean);
+    if (planSquad.length !== 15 || !fixtures || !fixtures.length || currentGW > 38) return null;
+    return /*#__PURE__*/React.createElement(TransferPlanner, {
+      entryId: entry.id,
+      squad15: planSquad,
+      bank0: entry.last_deadline_bank ?? 0,
+      history: history,
+      players: players,
+      playersMap: playersMap,
+      teamsMap: teamsMap,
+      fixtures: fixtures,
+      currentGW: currentGW,
+      weights: weights,
+      onPlayerClick: onPlayerClick
+    });
+  })(), past.length > 0 && /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     className: "text-sm uppercase tracking-wider text-stone-400 mb-3",
     style: {
       fontFamily: 'var(--font-sans)'
