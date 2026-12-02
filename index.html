@@ -633,6 +633,14 @@ tr.is-bench .fu-plan-player { opacity: .65; }
 .fu-plan-pts { display: block; font: 600 12px/16px var(--font-mono); color: var(--ink); margin-top: 2px; }
 .fu-plan-pts em { font-style: normal; color: var(--brand); margin-left: 3px; }
 [data-theme="light"] .fu-plan-pts em { color: var(--hot); }
+.fu-plan-table tr.is-new .fu-plan-sticky { background: color-mix(in srgb, var(--brand) 9%, var(--surface)); box-shadow: inset 3px 0 0 var(--brand); }
+[data-theme="light"] .fu-plan-table tr.is-new .fu-plan-sticky { background: color-mix(in srgb, var(--brand) 22%, var(--surface)); box-shadow: inset 3px 0 0 color-mix(in srgb, var(--brand) 60%, var(--ink)); }
+tr.is-new.is-bench .fu-plan-player { opacity: .85; }
+.fu-plan-new { display: inline-block; margin-top: 2px; font: 700 10px/14px var(--font-sans); letter-spacing: .02em; padding: 0 6px; border-radius: var(--radius-pill);
+  background: var(--brand); color: var(--on-brand, #10151c); white-space: nowrap; }
+.fu-plan-cell.is-newcell { background: color-mix(in srgb, var(--brand) 7%, transparent); }
+[data-theme="light"] .fu-plan-cell.is-newcell { background: color-mix(in srgb, var(--brand) 18%, transparent); }
+.fu-plan-cell.is-arrive { box-shadow: inset 3px 0 0 var(--brand); }
 .fu-plan-act button { font: 600 12px/16px var(--font-sans); color: var(--ink-muted); padding: 4px 8px; border-radius: var(--radius-sm); border: 1px solid var(--line); white-space: nowrap; }
 .fu-plan-act button:hover, .fu-plan-act button.is-on { color: var(--danger); border-color: var(--danger); }
 @media (max-width: 640px) {
@@ -675,7 +683,7 @@ const {
 } = React;
 
 // Маркер збірки — видно внизу сайту, зручно перевірити що завантажилась свіжа версія
-const BUILD_VERSION = '2026.12.02';
+const BUILD_VERSION = '2026.12.02b';
 
 // ============================================================
 // ICONS (inline lucide SVGs)
@@ -5368,6 +5376,14 @@ function TransferPlanner({
   const fmtM = v => `£${(v / 10).toFixed(1)}m`;
   const sorted = [...squadNow].sort((a, b) => st.xiIds.has(b.id) - st.xiIds.has(a.id) || a.element_type - b.element_type || ptsOf(b, selGW) - ptsOf(a, selGW));
   const ftLabel = st.unlimited ? '∞' : st.ft;
+  // З якого туру гравець у складі за планом (null — він і так був у твоєму складі)
+  const baseIds = new Set(squad15.map(p => p.id));
+  const arrivedAt = pid => {
+    let gi = si;
+    while (gi > 0 && states[gi - 1].squad.some(x => x.id === pid)) gi--;
+    if (gi === 0 && baseIds.has(pid)) return null;
+    return gws[gi];
+  };
   return /*#__PURE__*/React.createElement("div", {
     className: "fu-planner"
   }, /*#__PURE__*/React.createElement("div", {
@@ -5605,9 +5621,10 @@ function TransferPlanner({
   }, "GW", g)), /*#__PURE__*/React.createElement("th", null))), /*#__PURE__*/React.createElement("tbody", null, sorted.map((p, ri) => {
     const isXI = st.xiIds.has(p.id);
     const firstBench = !isXI && ri > 0 && st.xiIds.has(sorted[ri - 1].id);
+    const newFrom = arrivedAt(p.id);
     return /*#__PURE__*/React.createElement("tr", {
       key: p.id,
-      className: `${isXI ? '' : 'is-bench'}${firstBench ? ' is-first-bench' : ''}`
+      className: `${isXI ? '' : 'is-bench'}${firstBench ? ' is-first-bench' : ''}${newFrom ? ' is-new' : ''}`
     }, /*#__PURE__*/React.createElement("td", {
       className: "fu-plan-sticky"
     }, /*#__PURE__*/React.createElement("button", {
@@ -5626,7 +5643,9 @@ function TransferPlanner({
       className: "fu-plan-c"
     }, "C"), st.viceId === p.id && /*#__PURE__*/React.createElement("em", {
       className: "fu-plan-c fu-plan-c--v"
-    }, "V")), /*#__PURE__*/React.createElement("span", {
+    }, "V")), newFrom && /*#__PURE__*/React.createElement("span", {
+      className: "fu-plan-new"
+    }, "\u043D\u043E\u0432\u0438\u0439 \xB7 \u0437 GW", newFrom), /*#__PURE__*/React.createElement("span", {
       className: "block text-[11px] text-stone-500 truncate"
     }, POSITIONS_UA[p.element_type], " \xB7 ", teamsMap[p.team]?.short_name, " \xB7 ", fmtM(p.now_cost))))), gws.map((g, gi) => {
       const s = states[gi];
@@ -5641,7 +5660,7 @@ function TransferPlanner({
       const pts = ptsOf(p, g);
       return /*#__PURE__*/React.createElement("td", {
         key: g,
-        className: `fu-plan-cell${g === selGW ? ' is-on' : ''}${s.xiIds.has(p.id) ? '' : ' is-benchcell'}`
+        className: `fu-plan-cell${g === selGW ? ' is-on' : ''}${s.xiIds.has(p.id) ? '' : ' is-benchcell'}${newFrom && g >= newFrom ? ' is-newcell' : ''}${newFrom === g ? ' is-arrive' : ''}`
       }, /*#__PURE__*/React.createElement("span", {
         className: "fu-plan-opps"
       }, opps.length === 0 ? /*#__PURE__*/React.createElement("span", {
