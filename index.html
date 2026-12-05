@@ -683,7 +683,7 @@ const {
 } = React;
 
 // Маркер збірки — видно внизу сайту, зручно перевірити що завантажилась свіжа версія
-const BUILD_VERSION = '2026.12.02b';
+const BUILD_VERSION = '2026.12.05';
 
 // ============================================================
 // ICONS (inline lucide SVGs)
@@ -5310,7 +5310,11 @@ function TransferPlanner({
     };
     players.filter(c => !inSquad.has(c.id) && c.status === 'a' && c.minutes > 0).forEach(c => byPos[c.element_type].push(c));
     const all = [];
+    const gkOkP = p => p.status === 'a' || p.status === 'd' && (p.chance_of_playing_next_round ?? 0) >= 75;
+    const startGK = squadNow.find(p => p.element_type === 1 && st.xiIds.has(p.id));
     for (const out of squadNow) {
+      // запасного воротаря не чіпаємо, поки основний здоровий — він там, щоб економити
+      if (out.element_type === 1 && !st.xiIds.has(out.id) && startGK && gkOkP(startGK)) continue;
       const outSum = restSum(out);
       let best = null;
       for (const c of byPos[out.element_type]) {
@@ -6124,7 +6128,12 @@ function MyTeamView({
           if (r.avgDiff >= 3.6) return 'важкий календар';
           return 'низький очікуваний внесок';
         };
-        const sellPool = [...rated].map(r => ({
+        // Запасний воротар за ~£4m — свідома економія: він не має грати, тож низький прогноз — це нормально.
+        // Не пропонуємо його продавати, поки основний воротар здоровий.
+        const gkOk = p => p.status === 'a' || p.status === 'd' && (p.chance_of_playing_next_round ?? 0) >= 75;
+        const starterGK = rated.find(r => r.p.element_type === 1 && xiIds.has(r.p.id));
+        const skipBenchGK = r => r.p.element_type === 1 && !xiIds.has(r.p.id) && starterGK && gkOk(starterGK.p);
+        const sellPool = [...rated].filter(r => !skipBenchGK(r)).map(r => ({
           ...r,
           sq: squadScore(r.p, teamsMap, fixtures, currentGW, ADVICE_HORIZON, weights)
         })).sort((a, b) => {
